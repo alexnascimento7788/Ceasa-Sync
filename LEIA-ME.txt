@@ -1,0 +1,43 @@
+SINCRONIZADOR GOOGLE DRIVE <-> ONEDRIVE (Ceasa Minas)
+======================================================
+
+O QUE ELE FAZ
+  - Compara as duas pastas e deixa as duas iguais, nas duas direcoes.
+  - Arquivo novo ou modificado em um lado e copiado para o outro
+    (em conflito, vence o de data mais recente).
+  - Arquivo apagado em um lado e apagado no outro. Antes de apagar,
+    o arquivo vai para a pasta "lixeira" (aqui ao lado), organizada
+    por data, e e mantido por 30 dias.
+  - Se um arquivo foi apagado em um lado mas modificado no outro,
+    a modificacao vence e o arquivo e restaurado.
+
+ARQUIVOS DESTA PASTA
+  sync_ceasa.exe    o programa (nao precisa de Python instalado)
+  sync_ceasa.py     o codigo-fonte
+  sync_ceasa.log    registro de tudo que o programa fez
+  sync_state.json   memoria da ultima sincronizacao (NAO apagar:
+                    sem ele o programa nao sabe distinguir arquivo
+                    novo de arquivo apagado)
+  lixeira\          arquivos apagados pela sincronizacao (30 dias)
+
+COMO USAR
+  sync_ceasa.exe             sincroniza
+  sync_ceasa.exe --dry-run   so mostra o que faria, sem mexer em nada
+
+AGENDADOR DE TAREFAS (exemplo: a cada 30 minutos)
+  Executar no PowerShell como administrador:
+
+  schtasks /Create /TN "Sync Ceasa Drive-OneDrive" /SC MINUTE /MO 30 ^
+    /TR "\"C:\Projetos\Drive Ceasa\sync_ceasa.exe\"" /F
+
+  Ou pela interface: Agendador de Tarefas > Criar Tarefa Basica >
+  Acao "Iniciar um programa" apontando para o sync_ceasa.exe.
+  Em "Iniciar em", informe C:\Projetos\Drive Ceasa
+
+SEGURANCAS EMBUTIDAS
+  - Se o G: ou o OneDrive estiver inacessivel, nao faz nada (evita
+    apagar tudo do outro lado por engano).
+  - Se um lado aparecer vazio depois de ja ter sido sincronizado,
+    aborta por seguranca.
+  - Nunca roda duas sincronizacoes ao mesmo tempo.
+  - Ignora arquivos temporarios (~$..., .tmp, desktop.ini etc).

@@ -1,0 +1,18 @@
+# Dados locais gerados pela sincronizacao (nao versionar)
+sync_state.json
+sync_ceasa.log
+sync_ceasa.log.old
+sync_ceasa.lock
+sync_config.json
+lixeira/
+
+# Build
+build/
+dist/
+*.spec
+__pycache__/
+
+# Executavel compilado (gerar com: python -m PyInstaller --onefile sync_ceasa.py)
+sync_ceasa.exe
+
+.claude/
